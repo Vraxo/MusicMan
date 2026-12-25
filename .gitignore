@@ -23,5 +23,6 @@ coalesce-run.sh
 # --- Operating System & Temp Files ---
 .DS_Store
 Thumbs.db
+desktop.ini
 *.bak
 *.log
