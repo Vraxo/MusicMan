@@ -1,6 +1,8 @@
-# MusicMan
+<p align="center">
+  <img src="assets/MusicMan.svg" width="96" alt="MusicMan logo">
+</p>
 
-![MusicMan](assets/MusicMan.svg) 
+<h1 align="center">MusicMan</h1>
 
 Console app that builds and maintains a music library from a CSV track list. It downloads audio with
 yt-dlp, converts it with ffmpeg, and embeds tags and cover art. On later runs, it reconciles the library
