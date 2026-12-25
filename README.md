@@ -1,8 +1,9 @@
-# <img src="assets/MusicMan.svg" width="40" height="40" align="center" alt="" /> MusicMan
+# <img src="assets/MusicMan.svg" width="40" height="40" align="middle" alt="" /> MusicMan
 
 Console app that builds and maintains a music library from a CSV track list. It downloads audio with
-yt-dlp, converts it with ffmpeg, embeds tags and cover art, and re-checks everything against the CSV
-on later runs.
+yt-dlp, converts it with ffmpeg, and embeds tags and cover art. On later runs, it reconciles the library
+with the CSV: it finds missing or unreadable files, updates metadata, and moves files when their title
+or album changes.
 
 ## 📋 Requirements
 
@@ -24,9 +25,13 @@ dotnet run --project MusicMan
 ```
 
 The first run creates `Data/settings.json` and an empty `Music/base/tracks.csv`, then exits.
-Fill in the CSV and run the command again. `Data/` and `Music/` are relative to the
-application directory, not the current working directory (including when launched through a shim).
-When using `dotnet run`, this is the build output directory under `artifacts/bin/MusicMan/`.
+Add your tracks to the CSV (using the columns described below), make sure `yt-dlp` and `ffmpeg` are
+available through `PATH` or the settings file, and run the command again. `Data/` and `Music/` are
+relative to the application directory, not the current working directory (including when launched
+through a shim). When using `dotnet run`, this is the build output directory under
+`artifacts/bin/MusicMan/`.
+
+The application waits for a keypress before closing, including after the first-run setup.
 
 ## 🎧 Modes
 
